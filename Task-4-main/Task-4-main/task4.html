@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | To-Do | Product Listing</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+
+header{
+    background:#333;
+    color:#fff;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+section{
+    padding:40px;
+}
+
+
+.project{
+    background:#fff;
+    margin:15px 0;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.todo{
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    margin-top:20px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.todo input{
+    width:70%;
+    padding:10px;
+}
+
+.todo button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+.todo li{
+    margin:10px 0;
+    display:flex;
+    justify-content:space-between;
+}
+
+.todo span{
+    color:red;
+    cursor:pointer;
+}
+
+.controls{
+    margin-bottom:20px;
+}
+
+select{
+    padding:10px;
+    margin-right:10px;
+}
+
+#products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+footer{
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+}
+
+nav{
+    margin-top:15px;
+}
+
+.todo input{
+    width:100%;
+    margin-bottom:10px;
+}
+
+.todo button{
+    width:100%;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Rishi Yadav</h1>
+
+<nav>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#todo">To-Do</a>
+<a href="#products-section">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+
+<p>
+Hello! I am a Web Developer passionate about creating responsive websites using HTML, CSS and JavaScript.
+</p>
+</section>
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<div class="project">
+<h3>Calculator</h3>
+<p>Responsive Calculator using JavaScript.</p>
+</div>
+
+<div class="project">
+<h3>Weather App</h3>
+<p>Weather Application using API.</p>
+</div>
+
+<div class="project">
+<h3>To-Do List</h3>
+<p>Task Management using Local Storage.</p>
+</div>
+
+</section>
+
+<section id="todo">
+
+<h2>To-Do List</h2>
+
+<div class="todo">
+
+<input type="text" id="task" placeholder="Enter Task">
+
+<button onclick="addTask()">Add Task</button>
+
+<ul id="list"></ul>
+
+</div>
+
+</section>
+
+<section id="products-section">
+
+<h2>Product Listing</h2>
+
+<div class="controls">
+
+<select id="category" onchange="displayProducts()">
+
+<option value="All">All Categories</option>
+
+<option value="Electronics">Electronics</option>
+
+<option value="Clothing">Clothing</option>
+
+</select>
+
+<select id="sort" onchange="displayProducts()">
+
+<option value="">Sort</option>
+
+<option value="price">Price</option>
+
+<option value="rating">Rating</option>
+
+</select>
+
+</div>
+
+<div id="products"></div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>Email: rishi@example.com</p>
+
+<p>Phone: +91 952009xxxx</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 Rishi Yadav</p>
+
+</footer>
+
+<script>
+
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+display();
+
+function addTask(){
+
+let task=document.getElementById("task").value.trim();
+
+if(task==="") return;
+
+tasks.push(task);
+
+localStorage.setItem("tasks",JSON.stringify(tasks));
+
+document.getElementById("task").value="";
+
+display();
+
+}
+
+function display(){
+
+let list=document.getElementById("list");
+
+list.innerHTML="";
+
+tasks.forEach((item,index)=>{
+
+list.innerHTML+=`
+<li>
+${item}
+<span onclick="removeTask(${index})">❌</span>
+</li>
+`;
+
+});
+
+}
+
+function removeTask(index){
+
+tasks.splice(index,1);
+
+localStorage.setItem("tasks",JSON.stringify(tasks));
+
+display();
+
+}
+
+
+const products=[
+
+{
+name:"Laptop",
+category:"Electronics",
+price:800,
+rating:4.8
+},
+
+{
+name:"Headphones",
+category:"Electronics",
+price:120,
+rating:4.5
+},
+
+{
+name:"T-Shirt",
+category:"Clothing",
+price:25,
+rating:4.2
+},
+
+{
+name:"Jeans",
+category:"Clothing",
+price:50,
+rating:4.7
+}
+
+];
+
+displayProducts();
+
+function displayProducts(){
+
+let category=document.getElementById("category").value;
+
+let sort=document.getElementById("sort").value;
+
+let data=[...products];
+
+if(category!=="All"){
+
+data=data.filter(product=>product.category===category);
+
+}
+
+if(sort==="price"){
+
+data.sort((a,b)=>a.price-b.price);
+
+}
+
+if(sort==="rating"){
+
+data.sort((a,b)=>b.rating-a.rating);
+
+}
+
+let output="";
+
+data.forEach(product=>{
+
+output+=`
+<div class="card">
+<h3>${product.name}</h3>
+<p><strong>Category:</strong> ${product.category}</p>
+<p><strong>Price:</strong> $${product.price}</p>
+<p><strong>Rating:</strong> ⭐ ${product.rating}</p>
+</div>
+`;
+
+});
+
+document.getElementById("products").innerHTML=output;
+
+}
+
+</script>
+
+</body>
+</html>
